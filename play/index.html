@@ -7,26 +7,19 @@
   <meta name="theme-color" content="#0d1117" />
   <title>Thoth Go</title>
   <link rel="icon" href="../favicon.png" />
-  <style>
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; background: #0d1117; }
-    iframe { display: block; width: 100%; height: 100%; border: 0; }
-  </style>
+  <!--
+    O Play separado virou "Thoth Go" e mudou de /play pra /go - essa pagina so' existe pra quem
+    ainda tem o link antigo (favorito, QR code, instrucao ja mandada pra um muse) nao cair em 404.
+    Preserva a query string (?r=/?c=.../?play=... etc, ver roomUrl() em PlayRoom.tsx) no redirect.
+  -->
+  <script>
+    location.replace('/go/' + location.search + location.hash)
+  </script>
 </head>
 <body>
-  <!--
-    Pagina-ponte: mantem o endereco em thothmsg.com.br/play (dominio raiz, hoje hospedado no
-    GitHub Pages) carregando por dentro o app de verdade, que vive no Cloudflare Pages em
-    app.thothmsg.com.br/play/ - sem precisar mexer no DNS/roteamento do dominio raiz (o token
-    da API da Cloudflare usado por este projeto nao tem permissao de escrita em DNS/Workers
-    Routes nesta zona, so' em Pages - ver historico do projeto). `allow` libera camera/
-    microfone/compartilhar tela de dentro do iframe, senao o navegador bloqueia por padrao.
-  -->
-  <iframe
-    src="https://app.thothmsg.com.br/play/"
-    allow="camera; microphone; display-capture; autoplay; clipboard-write"
-    allowfullscreen
-    title="Thoth Go"
-  ></iframe>
+  <p style="font-family: sans-serif; color: #e9e9ec; background: #0d1117; padding: 24px;">
+    O Thoth Play separado virou <strong>Thoth Go</strong>. Redirecionando...
+    Se nada acontecer, <a href="/go/" style="color: #00bb7f;">clique aqui</a>.
+  </p>
 </body>
 </html>
