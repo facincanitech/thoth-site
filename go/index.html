@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0d1117" />
+  <title>Thoth Go</title>
+  <link rel="icon" href="../favicon.png" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: #0d1117; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <!--
+    Pagina-ponte: mantem o endereco em thothmsg.com.br/go (dominio raiz, hoje hospedado no
+    GitHub Pages) carregando por dentro o app de verdade, que vive no Cloudflare Pages em
+    app.thothmsg.com.br/go/ - sem precisar mexer no DNS/roteamento do dominio raiz (o token
+    da API da Cloudflare usado por este projeto nao tem permissao de escrita em DNS/Workers
+    Routes nesta zona, so' em Pages - ver historico do projeto). `allow` libera camera/
+    microfone/compartilhar tela de dentro do iframe, senao o navegador bloqueia por padrao.
+  -->
+  <iframe
+    src="https://app.thothmsg.com.br/go/"
+    allow="camera; microphone; display-capture; autoplay; clipboard-write"
+    allowfullscreen
+    title="Thoth Go"
+  ></iframe>
+</body>
+</html>
